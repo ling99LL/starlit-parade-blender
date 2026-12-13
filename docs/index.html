@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100c1c">
+  <meta name="description" content="在金边绘卡和满屏壁纸之间切换，观察白鸽、扑克牌和烟花的视差。在线预览《星幕巡游》，下载 Blender 工程和 8 秒循环动画。">
+  <meta property="og:title" content="星幕巡游 · Starlit Parade">
+  <meta property="og:image" content="https://ling99ll.github.io/starlit-parade-blender/media/card.webp">
+  <title>星幕巡游 · Starlit Parade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23edc383' d='M16 0 Q18 14 32 16 Q18 18 16 32 Q14 18 0 16 Q14 14 16 0'/%3E%3C/svg%3E">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+<main>
+  <figure>
+    <div class="frame">
+      <video autoplay muted loop playsinline controls poster="media/card.webp" src="media/card.mp4" aria-label="金边绘卡动画"></video>
+      <img hidden alt="">
+    </div>
+  </figure>
+  <section aria-labelledby="title">
+    <header>
+      <div class="mark" aria-hidden="true"><i></i> STARLIT PARADE</div>
+      <h1 id="title">星幕巡游</h1>
+      <p>白鸽衔着蓝丝越过金边，纸牌在烟花下翻转。<br>一张插画，两个镜头，八秒后回到起点。</p>
+    </header>
+    <div class="label"><h2>切换镜头</h2><span>8 s　·　30 fps　·　9∶16</span></div>
+    <nav class="modes" aria-label="循环动画">
+      <button aria-pressed="true" data-file="card.mp4" data-note="透视镜头左右各摆 18°。第 2 秒和第 6 秒，留意右下角白鸽与画框之间的距离。" data-hd="Starlit-Parade-Card.mp4">金边绘卡<small>原片 1440 × 2560</small></button>
+      <button aria-pressed="false" data-file="wall.mp4" data-note="正交镜头左右各摆 11.5°。略裁边缘填满竖屏，适合作为手机动态壁纸。" data-hd="Starlit-Parade-Wallpaper.mp4">满屏壁纸<small>原片 1080 × 1920</small></button>
+    </nav>
+    <div class="label"><h2>查看分层</h2><span>原画编号　152028950</span></div>
+    <nav class="maps" aria-label="原画、贴图和白模">
+      <button aria-pressed="false" data-file="152028950_p0.jpg" data-note="原画分辨率为 2268 × 4032。切换到补底图，看看哪些物体被单独做成了前景。">原画</button>
+      <button aria-pressed="false" data-file="depth.png" data-note="白近黑远。深度图控制网格的高度，手杖、手部和脸部额外约束了高度变化。">深度</button>
+      <button aria-pressed="false" data-file="normal.png" data-note="法线贴图的正 Y 轴朝上。随着光源移动，高光依次扫过发丝、王冠切面与裙褶。">法线</button>
+      <button aria-pressed="false" data-file="roughness.png" data-note="深色区域的高光更集中。观察宝石、头发和布料的灰度差异。">粗糙度</button>
+      <button aria-pressed="false" data-file="clean.png" data-note="三只白鸽和四张纸牌移开后，露出来的局部背景由补底图填充。">补底图</button>
+      <button aria-pressed="false" data-file="Relief-study.png" data-note="主画面换成统一的浅色材质后，可以看清表面的起伏。独立的金框与前景保留原色。">白模</button>
+    </nav>
+    <p id="note" aria-live="polite"></p>
+    <div class="downloads">
+      <a class="primary" href="https://github.com/ling99LL/starlit-parade-blender/releases/download/v1.0.0/Starlit-Parade-v1.0.0.zip">下载完整工程 <span>↓</span></a>
+      <a id="original" href="https://github.com/ling99LL/starlit-parade-blender/releases/download/v1.0.0/Starlit-Parade-Card.mp4" download>下载高清原片</a>
+    </div>
+    <footer>
+      <a href="https://github.com/ling99LL/starlit-parade-blender">GitHub ↗</a>
+      <a href="prompts.txt" target="_blank" rel="noopener">英文提示词 ↗</a>
+      <a href="https://github.com/ling99LL/starlit-parade-blender/blob/main/ASSET_NOTICE.md">素材与署名 ↗</a>
+    </footer>
+    <small class="credit">ling99LL　 /　 Blender 5.3.1　 +　 ImageGen</small>
+  </section>
+</main>
+</body>
+</html>

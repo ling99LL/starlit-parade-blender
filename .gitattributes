@@ -1,0 +1,9 @@
+*.blend binary
+*.mp4 binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.txt -text
+*.py -text
+*.c -text
+*.html -text

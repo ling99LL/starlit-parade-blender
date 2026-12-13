@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星幕巡游 · Starlit Parade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 16%,#162343 0,transparent 50%),radial-gradient(ellipse at 92% 95%,#330e24,transparent 58%),#090911;color:#fff5e8;font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif;min-height:100svh}
+main{min-height:100svh;margin:auto;max-width:1120px;display:flex;align-items:center;justify-content:center;padding:4vh 4vw;gap:clamp(28px,7vw,100px)}
+figure{margin:0;width:min(50.6svh,47vw);aspect-ratio:9/16;position:relative;flex:none;overflow:hidden;background:#08081a;box-shadow:0 16px 80px #0008}
+video,img{width:100%;height:100%;object-fit:contain;display:block} [hidden]{display:none!important}
+aside{width:min(376px,40vw)}h1{font:400 clamp(38px,4.4vw,64px)/1.4 "STSong","SimSun",serif;letter-spacing:.13em;margin:12px 0 8px}
+small,header{font:12px/1.5 Georgia,"Times New Roman",serif;letter-spacing:.2em;color:#d7ad6f}header span{font-size:18px;margin-right:12px}
+p{margin:0;color:#c7c0c4}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{cursor:pointer;color:#efe5da;border:1px solid #eed1b52e;background:#ffffff04;font:inherit;line-height:1.5;text-align:left;padding:13px 14px;border-radius:3px;transition:background .2s,border-color .2s}
+button:hover{background:#efe0c816;border-color:#dbb678}button:focus-visible{outline:2px solid #e8c06e;outline-offset:3px}button[aria-pressed="true"]{background:#5f2031;border-color:#d6a35c;color:#fff5dd}
+button span{display:block;font:12px Georgia,serif;letter-spacing:.12em;color:#d4bdad;margin-top:5px}
+h2{margin:30px 0 10px;font-size:12px;font-weight:400;letter-spacing:.22em;color:#d5af74}
+#info{border-top:1px solid #ffffff24;margin:26px 0 10px;padding-top:18px;min-height:5em;font-size:14px}
+footer{display:flex;gap:18px;align-items:center}
+a{color:#e5bf88;font-size:13px;letter-spacing:.03em;text-decoration:none;border-bottom:1px solid #e5bf8866}a:hover{color:white}
+@media(max-width:730px){main{flex-direction:column;gap:14px;padding:12px 18px 22px}figure{width:min(35.4svh,92vw)}aside{width:min(96vw,430px)}h1{display:inline-block;font-size:26px;margin:0 8px 0 0}header,h1+p,button span{display:none}h2{margin:12px 0 6px}button{padding:8px 10px;text-align:center;font-size:14px}nav+nav{margin-top:6px}#info{margin:16px 0 0;padding-top:10px;min-height:3.8em}}
+</style>
+<main>
+<figure>
+<video muted playsinline autoplay loop controls preload="auto" src="renders/Starlit-Parade-Card.mp4" poster="renders/Starlit-Parade.png">请使用支持 H.264 的浏览器。</video>
+<img hidden alt="贴图预览">
+</figure>
+<aside>
+<header><span>✦</span> STARLIT PARADE</header>
+<h1>星幕巡游</h1>
+<p>一张插画，两个镜头。白鸽衔着蓝丝，飞过烟花亮起的城堡。</p>
+<h2>循环播放　/　8 秒</h2>
+<nav aria-label="动画版本">
+<button aria-pressed="true" data-path="renders/Starlit-Parade-Card.mp4" data-note="长焦镜头左右各摆 18°。看右下角的白鸽越过画框，再留意王冠上的反光。">金边绘卡<span>1440 × 2560</span></button>
+<button aria-pressed="false" data-path="renders/Starlit-Parade-Wallpaper.mp4" data-note="正交镜头左右各摆 11.5°，略裁四周以铺满竖屏。切换版本时会保留播放位置。">满屏壁纸<span>1080 × 1920</span></button>
+</nav>
+<h2>原画与贴图　/　152028950</h2>
+<nav aria-label="原画与辅助贴图">
+<button aria-pressed="false" data-path="maps/152028950_p0.jpg" data-note="项目方提供的 2268 × 4032 原画。对比补底图，能看出哪些元素被单独做成了前景。">原画<span>ORIGINAL</span></button>
+<button aria-pressed="false" data-path="maps/depth.png" data-note="亮部离镜头更近，暗部更远。手杖、手部和脸部在几何节点中做了额外的高度约束。">深度<span>DEPTH</span></button>
+<button aria-pressed="false" data-path="maps/normal.png" data-note="正 Y 向上的法线记录表面朝向。移动灯光时，发丝、王冠切面和裙褶会依次受光。">法线<span>NORMAL</span></button>
+<button aria-pressed="false" data-path="maps/roughness.png" data-note="深色区域反光更集中，浅色区域更柔和。眼睛和宝石的高光因此比布面更清晰。">粗糙度<span>ROUGHNESS</span></button>
+<button aria-pressed="false" data-path="maps/clean.png" data-note="移除三只白鸽和四张散牌后推断出的背景。动画中只在这些前景附近使用。">遮挡补底<span>CLEAN PLATE</span></button>
+<button aria-pressed="false" data-path="renders/Relief-study.png" data-note="在去掉主画面颜色后观察起伏和高光。白鸽、纸牌、金框保留各自的材质。">白模研究<span>RELIEF</span></button>
+</nav>
+<p id="info" aria-live="polite"></p>
+<footer><a id="open" href="renders/Starlit-Parade-Card.mp4" target="_blank" rel="noopener">单独打开 ↗</a><a href="maps/prompts.txt" target="_blank" rel="noopener">英文提示词 ↗</a></footer>
+</aside>
+</main>
+<script>
+const video=document.querySelector("video"), image=document.querySelector("img"), info=document.querySelector("#info"), openLink=document.querySelector("#open");
+const choices=Array.from(document.querySelectorAll("button"));
+let mark=0, wasPlaying=true;
+info.textContent=choices[0].dataset.note;
+function choose(button){
+  if(button.getAttribute("aria-pressed")==="true")return;
+  if(!video.hidden && video.readyState>=1){
+    mark=video.currentTime%8;
+    wasPlaying=!video.paused;
+  }
+  video.pause();
+  video.onloadedmetadata=null;
+  for(const it of choices)it.setAttribute("aria-pressed",String(it===button));
+  const {path,note}=button.dataset;
+  info.textContent=note;
+  openLink.href=path;
+  const movie=path.endsWith(".mp4");
+  video.hidden=!movie;
+  image.hidden=movie;
+  if(movie){
+    video.autoplay=false;
+    const resume=()=>{
+      video.currentTime=mark;
+      if(wasPlaying)video.play().catch(()=>{});
+    };
+    if(video.getAttribute("src")===path && video.readyState>=1)resume();
+    else{
+      video.poster=path.includes("Wallpaper")?"renders/Starlit-Vertical.png":"renders/Starlit-Parade.png";
+      video.onloadedmetadata=()=>{video.onloadedmetadata=null;resume()};
+      video.src=path;
+      video.load();
+    }
+  }else{
+    image.alt=button.firstChild.textContent;
+    image.src=path;
+  }
+}
+for(const button of choices)button.addEventListener("click",()=>choose(button));
+</script>
+</html>
